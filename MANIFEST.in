@@ -1,2 +1,7 @@
 include *.md
-recursive-include snownlp *.txt *.marshal *.marshal.3
+include LICENSE.md
+recursive-include snownlp *.txt *.marshal.3
+recursive-include examples *.py
+recursive-include docs *.md
+prune tests
+global-exclude *.marshal *.py[cod]
