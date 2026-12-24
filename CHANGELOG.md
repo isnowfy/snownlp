@@ -8,7 +8,7 @@
 
 ### 新增
 
-- **测试与 CI**：新增 `tests/` 单元测试套件（`test_core` 14 例、`test_empty_input` 6 例、`test_train` 10 例，共 30 个 unittest）；新增 GitHub Actions 工作流 `.github/workflows/ci.yml`，在 `ubuntu-latest`、`windows-latest` × Python 3.9 / 3.11 / 3.13 上运行全部测试。
+- **测试与 CI**：新增 `tests/` 单元测试套件（`test_core` 14 例、`test_empty_input` 6 例、`test_train` 10 例，共 30 个 unittest）；新增 GitHub Actions 工作流 `.github/workflows/ci.yml`，在 `ubuntu-latest`（Python 3.9 因 `ubuntu-26.04` 镜像尚未提供而运行在 `ubuntu-22.04`）、`windows-latest` × Python 3.9 / 3.11 / 3.13 上运行全部测试。
 - **打包现代化**：新增 `pyproject.toml`（PEP 621 元数据：版本 0.13.0、`requires-python = ">=3.9"`、3.9–3.13 classifiers、MIT）；`setup.py` 精简为 `setuptools` 兼容 shim；`MANIFEST.in` 显式声明随包数据（含 `examples/` 与 `docs/`）并排除 Python 2 专用 `*.marshal` 文件。
 - **训练示例**：新增 `examples/train_sentiment.py`，演示「读取语料 → 训练 → 保存 → 重新加载 → 打分」完整流程，支持 `--limit` / `--output` 参数。
 - **文档**：重写 `README.md`（项目简介、安装、支持矩阵、API 速查、训练路径、示例与已知限制），移除 Python 2 时代的说明；新增 `docs/MODEL_DATA.md`，说明 `seg`、`tag`、`sentiment`、`normal` 下语料、词典与模型文件（`*.txt`、`*.marshal.3`）的来源、体积、格式、加载方式、重新训练命令及信任边界。

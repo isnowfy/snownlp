@@ -12,6 +12,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.11", "3.13"]
+        exclude:
+          # Python 3.9 is not available on the ubuntu-26.04 image behind ubuntu-latest yet,
+          # so it runs on ubuntu-22.04 instead (3.11/3.13 stay on ubuntu-latest).
+          - os: ubuntu-latest
+            python-version: "3.9"
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
