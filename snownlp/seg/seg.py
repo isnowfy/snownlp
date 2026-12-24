@@ -29,7 +29,7 @@ class Seg(object):
             line = i.strip()
             if not line:
                 continue
-            tmp = map(lambda x: x.split('/'), line.split())
+            tmp = [x.split('/') for x in line.split()]
             data.append(tmp)
         fr.close()
         self.segger.train(data)

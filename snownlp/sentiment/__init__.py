@@ -31,9 +31,13 @@ class Sentiment(object):
     def train(self, neg_docs, pos_docs):
         data = []
         for sent in neg_docs:
-            data.append([self.handle(sent), 'neg'])
+            words = self.handle(sent)
+            if words:
+                data.append([words, 'neg'])
         for sent in pos_docs:
-            data.append([self.handle(sent), 'pos'])
+            words = self.handle(sent)
+            if words:
+                data.append([words, 'pos'])
         self.classifier.train(data)
 
     def classify(self, sent):
@@ -48,14 +52,20 @@ classifier.load()
 
 
 def train(neg_file, pos_file):
-    neg = codecs.open(neg_file, 'r', 'utf-8').readlines()
-    pos = codecs.open(pos_file, 'r', 'utf-8').readlines()
+    with codecs.open(neg_file, 'r', 'utf-8') as f:
+        neg = f.readlines()
+    with codecs.open(pos_file, 'r', 'utf-8') as f:
+        pos = f.readlines()
     neg_docs = []
     pos_docs = []
     for line in neg:
-        neg_docs.append(line.rstrip("\r\n"))
+        line = line.rstrip("\r\n")
+        if line.strip():
+            neg_docs.append(line)
     for line in pos:
-        pos_docs.append(line.rstrip("\r\n"))
+        line = line.rstrip("\r\n")
+        if line.strip():
+            pos_docs.append(line)
     global classifier
     classifier = Sentiment()
     classifier.train(neg_docs, pos_docs)

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snownlp"
+version = "0.13.0"
+description = "Python library for processing Chinese text"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "isnowfy" }]
+keywords = ["chinese", "nlp", "sentiment", "tokenization", "pinyin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/isnowfy/snownlp"
+Source = "https://github.com/isnowfy/snownlp"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["snownlp*"]
+exclude = ["tests*", "test*"]
+
+[tool.setuptools.package-data]
+snownlp = ["*.md"]
+"snownlp.normal" = ["*.txt"]
+"snownlp.seg" = ["*.marshal.3"]
+"snownlp.tag" = ["*.marshal.3"]
+"snownlp.sentiment" = ["*.marshal.3"]

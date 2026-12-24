@@ -21,6 +21,8 @@ class BaseProb(object):
         return True, self.d[key]
 
     def freq(self, key):
+        if not self.total:
+            return 0.0
         return float(self.get(key)[1])/self.total
 
     def samples(self):

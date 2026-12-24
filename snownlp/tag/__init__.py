@@ -19,7 +19,7 @@ def train(fname):
         line = i.strip()
         if not line:
             continue
-        tmp = map(lambda x: x.split('/'), line.split())
+        tmp = [x.split('/') for x in line.split()]
         data.append(tmp)
     fr.close()
     global tagger
@@ -40,4 +40,4 @@ def tag_all(words):
 
 
 def tag(words):
-    return map(lambda x: x[1], tag_all(words))
+    return [x[1] for x in tag_all(words)]

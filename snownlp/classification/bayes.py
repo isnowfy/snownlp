@@ -52,6 +52,8 @@ class Bayes(object):
     def train(self, data):
         for d in data:
             c = d[1]
+            if not d[0]:
+                continue
             if c not in self.d:
                 self.d[c] = AddOneProb()
             for word in d[0]:
