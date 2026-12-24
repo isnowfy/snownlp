@@ -129,7 +129,9 @@ class TnT(object):
                     self.trans[(s1, s2, s3)] = log(uni+bi+tri)
 
     def tag(self, data):
+        data = list(data)
         now = [(('BOS', 'BOS'), 0.0, [])]
+        stage = []
         for w in data:
             stage = {}
             samples = self.status
@@ -144,5 +146,7 @@ class TnT(object):
                         stage[(pre[0][1], s)] = (p, pre[2]+[s])
             stage = list(map(lambda x: (x[0], x[1][0], x[1][1]), stage.items()))
             now = heapq.nlargest(self.N, stage, key=lambda x: x[1])
+        if not stage:
+            return zip([], [])
         now = heapq.nlargest(1, stage, key=lambda x: x[1]+self.geteos(x[0][1]))
         return zip(data, now[0][2])
